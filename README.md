@@ -33,12 +33,10 @@ Nine test files is a small sample, so read this as a demonstration of the method
 
 ```mermaid
 flowchart LR
-    A[Web page] --> B[Scrape paragraphs<br/>BeautifulSoup]
-    B --> C[Clean: stop words,<br/>lemmas, 550 words]
-    C --> D[Text to graph<br/>words = nodes,<br/>neighbours = edges]
-    D --> E[Distance to each<br/>training graph]
-    E --> F[5 nearest<br/>vote]
-    F --> G[Class c1 / c2 / c3]
+    A[Web page] --> B[Scrape and clean<br/>550 words]
+    B --> C[Text to graph<br/>words = nodes]
+    C --> D[Distance to<br/>training graphs]
+    D --> E[5 nearest vote<br/>c1 / c2 / c3]
 ```
 
 Every distinct word becomes a node, and an edge joins each pair of words that appear next to each other. The distance between two documents is `1 - |mcs| / max(size(G1), size(G2))`, where size is nodes plus edges.
